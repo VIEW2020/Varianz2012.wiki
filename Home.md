@@ -63,27 +63,20 @@
   </tbody>
 </table>
 <h3 class="auto-cursor-target">Core Dataset</h3>
+<h4>Demographic</h4>
 <table class="fixed-table">
   <colgroup>
-    <col style="width: 133.0px;"/>
     <col style="width: 133.0px;"/>
     <col style="width: 231.0px;"/>
     <col style="width: 445.0px;"/>
   </colgroup>
   <tbody>
     <tr>
-      <th>Class</th>
       <th colspan="1">Variable</th>
       <th colspan="1">Name</th>
       <th colspan="1">Notes</th>
     </tr>
     <tr>
-      <td rowspan="6">Demographic<br/>
-        <br/>
-        <br/>
-        <br/>
-        <br/>
-      </td>
       <td colspan="1">Age</td>
       <td colspan="1">nhi_age</td>
       <td colspan="1">
@@ -133,9 +126,7 @@
       <td colspan="1">
         <ul>
           <li>Date of death included only during 5 year follow-up</li>
-          <li>
-            <span>end-of-study at 2017-12-31</span>
-          </li>
+          <li>end-of-study at 2017-12-31</li>
         </ul>
       </td>
     </tr>
@@ -148,16 +139,28 @@
         </ul>
       </td>
     </tr>
+  </tbody>
+</table>
+<h4>
+  <span>Admission History</span>
+</h4>
+<table class="fixed-table">
+  <colgroup>
+    <col style="width: 133.0px;"/>
+    <col style="width: 231.0px;"/>
+    <col style="width: 445.0px;"/>
+  </colgroup>
+  <tbody>
     <tr>
-      <td rowspan="3">Admission History<br/>
-        <br/>
-      </td>
+      <th colspan="1">Variable</th>
+      <th colspan="1">Name</th>
+      <th colspan="1">Notes</th>
+    </tr>
+    <tr>
       <td colspan="1">Diabetes history</td>
       <td colspan="1">
         <p>hx_diabetes</p>
-        <p>
-          <span>hx_vdr_diabetes<sup>(1)</sup>
-          </span>
+        <p>hx_vdr_diabetes<sup>(1)</sup>
         </p>
       </td>
       <td rowspan="2">
@@ -193,11 +196,24 @@
         </ul>
       </td>
     </tr>
+  </tbody>
+</table>
+<h4>
+  <span>Hospitalised Outcomes</span>
+</h4>
+<table class="fixed-table">
+  <colgroup>
+    <col style="width: 133.0px;"/>
+    <col style="width: 231.0px;"/>
+    <col style="width: 445.0px;"/>
+  </colgroup>
+  <tbody>
     <tr>
-      <td rowspan="4">Hospitalised Outcomes<br/>
-        <br/>
-        <br/>
-      </td>
+      <th colspan="1">Variable</th>
+      <th colspan="1">Name</th>
+      <th colspan="1">Notes</th>
+    </tr>
+    <tr>
       <td colspan="1">CVD outcome</td>
       <td colspan="1">
         <p>out_broad_cvd</p>
@@ -252,8 +268,22 @@
         </ul>
       </td>
     </tr>
+  </tbody>
+</table>
+<h4>Mortality</h4>
+<table class="fixed-table">
+  <colgroup>
+    <col style="width: 133.0px;"/>
+    <col style="width: 231.0px;"/>
+    <col style="width: 445.0px;"/>
+  </colgroup>
+  <tbody>
     <tr>
-      <td colspan="1">Mortality</td>
+      <th colspan="1">Variable</th>
+      <th colspan="1">Name</th>
+      <th colspan="1">Notes</th>
+    </tr>
+    <tr>
       <td colspan="1">Death specific outcomes</td>
       <td colspan="1">
         <p>mortality_broad_cvd_with_other</p>
@@ -274,7 +304,6 @@
       </td>
     </tr>
     <tr>
-      <td colspan="1">Improved variables</td>
       <td colspan="1">Improved fatal outcomes</td>
       <td colspan="1">
         <p>imp_fatal_cvd</p>
@@ -285,14 +314,26 @@
         <a href="https://wiki.auckland.ac.nz/display/VIEW/Improved+Variables#ImprovedVariables-FatalOutcomes">See improved fatal outcomes</a>
       </td>
     </tr>
+  </tbody>
+</table>
+<h4>
+  <span>
+    <span>Treatment</span>
+  </span>
+</h4>
+<table class="fixed-table">
+  <colgroup>
+    <col style="width: 133.0px;"/>
+    <col style="width: 231.0px;"/>
+    <col style="width: 445.0px;"/>
+  </colgroup>
+  <tbody>
     <tr>
-      <td rowspan="7">Treatment<br/>
-        <br/>
-        <br/>
-        <br/>
-        <br/>
-        <br/>
-      </td>
+      <th colspan="1">Variable</th>
+      <th colspan="1">Name</th>
+      <th colspan="1">Notes</th>
+    </tr>
+    <tr>
       <td colspan="1">Antiplatelets</td>
       <td colspan="1">
         <p>ph_antiplatelets_prior_6mths</p>
@@ -368,27 +409,10 @@
     </tr>
   </tbody>
 </table>
-<h3>Auxiliary Dataset</h3>
-<p>A monthly index from 1-60 was created to mark each month prior to index time-point; as there are 60 months in the 5 years prior to 2012-12-31. The index value of 1 marks January 2008 and the index value of 60 marks December 2012. The aim is to obtain a sequence of between 1 and 60 that represents the monthly duration in which each feature is activated. Note: a <em>feature</em> is a distinct chemical or ICD code. Two auxillary datasets were provided to Sebastinano:</p>
-<ol>
-  <li>An index of all drug dispensing by chemical ID in the last 5 years</li>
-  <li>An index of all admissions by ICD-10 code in the last 5 years</li>
-</ol>
-<p>For drug dispensing: the <em style="letter-spacing: 0.0px;">medicated duration</em> was calculated for each unique chemical using <em style="letter-spacing: 0.0px;">date dispensed</em> and <em style="letter-spacing: 0.0px;">days supply</em>. The theoretical drug coverage for each month was converted to an indexed sequence containing values between 1 and 60. This was repeated for each chemical and each individual. The resulting dataset appears as below.</p>
-<p>For hospital admissions, similar process was followed. The time spent in hospital for each month was converted to an indexed sequence. This was repeated for each ICD-10 code and each individual. The resulting dataset appears below.</p>
-<p>
-  <ac:image ac:height="250">
-    <ri:attachment ri:filename="image2020-3-30_15-58-10.png"/>
-  </ac:image>
-  <ac:image ac:height="250">
-    <ri:attachment ri:filename="image2020-3-30_15-57-1.png"/>
-  </ac:image>
-</p>
-<p>
-  <br/>
-</p>
-<p>
-  <strong>Diagnosis Type</strong>
+
+<h3>
+  <span>Diagnosis Type</span>
+</h3>
 </p>
 <p>Additionally, the diagnosis type has been included in version 2 of the admissions auxiliary dataset. There are four types: A = Primary diagnosis, B= Secondary diagnosis, E = External cause of injury, and O = procedure or operation. This dataset is melted quite long given that each group is now defined by patient ID, ICD code, and diagnosis type; each with a sequence of length up to 60.</p>
 <h3>CVD Event Type Prioritisation</h3>
@@ -408,13 +432,6 @@
   <li>PCI/CABG (from NMDS only in 28 days prior to death)</li>
   <li>Peripheral Procedures (from NMDS only in 28 days prior to death)</li>
 </ol>
-<h3>Frequently Asked Questions</h3>
-<p>
-  <strong>Was PHO enrolment based on new/re-enrolment in 2012 only (ie tight criterion for PHO enrolment) or new/reenrolment over the previous 3 years?</strong>
-</p>
-<p>This is using the original tight criteria of requiring hard-coded dates. However, this is only part-truth. In reality, I initiated the whole process by first combining ALL YEARS and ALL QUARTERS of the PHO collection which creates a large ~260M row dataset. Then I group individuals by their year of contact using two types of dates – the ‘last consult date’ and the ‘enrolment date’. From there, I was able to establish their YEAR of contact based on actual hard dates (i.e. either the last consult date or the enrolment date). So indeed this is still the “tight” criterion (as hard dates are used) but allows for the inclusion of all other quarterly datasets in the entire collection to be considered. Having said that – I am happy as to go with whichever approach you deem most fitting, as it is more important to be consistent. If there have been updates to the method, it would be good to implement for this project.</p>
-<p>
-  <br/>
-</p>
+
 <p class="auto-cursor-target">
   <br/>
